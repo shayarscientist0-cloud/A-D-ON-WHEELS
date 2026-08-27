@@ -1,1 +1,4878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 
+    <!-- =========================================================
+         A&D WHEELS
+         PREMIUM CAR RENTAL WEBSITE
+         SINGLE FILE VERSION
+         ========================================================= -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#080808"
+    >
+
+    <meta
+        name="description"
+        content="A&D Wheels - Premium car rental experience. Easy bookings, quality cars and effortless travel."
+    >
+
+    <meta
+        name="keywords"
+        content="A&D Wheels, car rental, luxury car rental, car hire, rental cars"
+    >
+
+    <meta
+        name="author"
+        content="A&D Wheels"
+    >
+
+    <title>
+        A&D Wheels | Premium Car Rentals
+    </title>
+
+
+    <!-- =========================================================
+         GOOGLE FONT
+         ========================================================= -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =========================================================
+         MAIN CSS
+         ========================================================= -->
+
+    <style>
+
+        /* =====================================================
+           GLOBAL RESET
+           ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: #070707;
+            color: #ffffff;
+            font-family: "Inter", Arial, sans-serif;
+            overflow-x: hidden;
+        }
+
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+
+        button {
+            border: none;
+        }
+
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        ::selection {
+            background: #d4af37;
+            color: #000000;
+        }
+
+
+        /* =====================================================
+           VARIABLES
+           ===================================================== */
+
+        :root {
+
+            --gold: #d4af37;
+            --gold-light: #f1d77a;
+            --gold-dark: #a98a22;
+
+            --black: #070707;
+            --black-2: #0d0d0d;
+            --black-3: #121212;
+
+            --card: #151515;
+            --card-2: #191919;
+
+            --white: #ffffff;
+            --text: #eeeeee;
+            --muted: #9a9a9a;
+            --muted-2: #707070;
+
+            --border: rgba(255,255,255,0.09);
+            --border-gold: rgba(212,175,55,0.35);
+
+            --radius: 20px;
+            --radius-small: 12px;
+
+            --shadow:
+                0 25px 70px rgba(0,0,0,0.45);
+
+            --transition:
+                all 0.3s ease;
+
+            --max-width: 1200px;
+        }
+
+
+        /* =====================================================
+           SCROLLBAR
+           ===================================================== */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+
+
+        ::-webkit-scrollbar-thumb {
+            background: #333333;
+            border-radius: 20px;
+        }
+
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold);
+        }
+
+
+        /* =====================================================
+           CONTAINER
+           ===================================================== */
+
+        .container {
+            width: min(
+                calc(100% - 40px),
+                var(--max-width)
+            );
+
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+
+        /* =====================================================
+           HEADER
+           ===================================================== */
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+
+            height: 78px;
+
+            z-index: 9999;
+
+            background:
+                rgba(7,7,7,0.72);
+
+            backdrop-filter:
+                blur(18px);
+
+            -webkit-backdrop-filter:
+                blur(18px);
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.06);
+
+            transition:
+                var(--transition);
+        }
+
+
+        .header.scrolled {
+            background:
+                rgba(7,7,7,0.96);
+
+            box-shadow:
+                0 10px 40px rgba(0,0,0,0.35);
+        }
+
+
+        .nav {
+            height: 78px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        /* =====================================================
+           LOGO
+           ===================================================== */
+
+        .logo {
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 11px;
+
+            font-size: 21px;
+
+            font-weight: 900;
+
+            letter-spacing: 1.5px;
+        }
+
+
+        .logo-mark {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            border:
+                1px solid var(--gold);
+
+            color:
+                var(--gold);
+
+            font-size: 15px;
+
+            font-weight: 900;
+
+            position: relative;
+        }
+
+
+        .logo-mark::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 4px;
+
+            border:
+                1px solid rgba(212,175,55,0.35);
+
+            border-radius: 50%;
+        }
+
+
+        .logo-text span {
+            color: var(--gold);
+        }
+
+
+        /* =====================================================
+           DESKTOP NAVIGATION
+           ===================================================== */
+
+        .desktop-nav {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+
+        .desktop-nav a {
+            position: relative;
+
+            color: #cfcfcf;
+
+            font-size: 13px;
+
+            font-weight: 600;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .desktop-nav a::after {
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 2px;
+
+            background:
+                var(--gold);
+
+            transition:
+                var(--transition);
+        }
+
+
+        .desktop-nav a:hover {
+            color: var(--gold);
+        }
+
+
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+
+
+        .nav-contact {
+            padding:
+                11px 18px;
+
+            border:
+                1px solid var(--gold);
+
+            border-radius:
+                30px;
+
+            color:
+                var(--gold) !important;
+        }
+
+
+        .nav-contact::after {
+            display: none;
+        }
+
+
+        .nav-contact:hover {
+            background:
+                var(--gold);
+
+            color:
+                #000 !important;
+        }
+
+
+        /* =====================================================
+           MOBILE MENU BUTTON
+           ===================================================== */
+
+        .menu-toggle {
+            display: none;
+
+            width: 44px;
+            height: 44px;
+
+            align-items: center;
+            justify-content: center;
+
+            flex-direction: column;
+
+            gap: 5px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                10px;
+
+            background:
+                #111;
+
+            cursor: pointer;
+        }
+
+
+        .menu-toggle span {
+            width: 20px;
+            height: 2px;
+
+            background:
+                #ffffff;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .menu-toggle.active span:nth-child(1) {
+            transform:
+                translateY(7px)
+                rotate(45deg);
+        }
+
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+
+        .menu-toggle.active span:nth-child(3) {
+            transform:
+                translateY(-7px)
+                rotate(-45deg);
+        }
+
+
+        /* =====================================================
+           MOBILE NAV
+           ===================================================== */
+
+        .mobile-nav {
+            position: fixed;
+
+            top: 78px;
+            left: 0;
+            right: 0;
+
+            background:
+                rgba(7,7,7,0.98);
+
+            backdrop-filter:
+                blur(20px);
+
+            border-bottom:
+                1px solid var(--border);
+
+            padding:
+                20px;
+
+            transform:
+                translateY(-120%);
+
+            transition:
+                transform 0.35s ease;
+
+            z-index: 9998;
+        }
+
+
+        .mobile-nav.active {
+            transform:
+                translateY(0);
+        }
+
+
+        .mobile-nav a {
+            display: block;
+
+            padding:
+                15px 5px;
+
+            color:
+                #ddd;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+
+            font-weight:
+                600;
+        }
+
+
+        .mobile-nav a:last-child {
+            border-bottom:
+                none;
+        }
+
+
+        .mobile-nav a:hover {
+            color:
+                var(--gold);
+        }
+
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+
+        .hero {
+            min-height:
+                100vh;
+
+            position:
+                relative;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            overflow:
+                hidden;
+
+            padding:
+                150px 0 100px;
+
+            background:
+                radial-gradient(
+                    circle at 50% 35%,
+                    rgba(212,175,55,0.10),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 15% 80%,
+                    rgba(255,255,255,0.04),
+                    transparent 25%
+                ),
+                #070707;
+        }
+
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 600px;
+            height: 600px;
+
+            top: -250px;
+            right: -200px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid rgba(212,175,55,0.08);
+
+            box-shadow:
+                0 0 100px
+                rgba(212,175,55,0.04);
+        }
+
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            bottom: -300px;
+            left: -200px;
+
+            border-radius: 50%;
+
+            border:
+                1px solid rgba(255,255,255,0.05);
+        }
+
+
+        .hero-content {
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            max-width:
+                850px;
+
+            margin:
+                0 auto;
+
+            text-align:
+                center;
+        }
+
+
+        .hero-badge {
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            padding:
+                8px 15px;
+
+            border:
+                1px solid var(--border-gold);
+
+            border-radius:
+                40px;
+
+            background:
+                rgba(212,175,55,0.05);
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1.8px;
+
+            text-transform:
+                uppercase;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .hero-badge-dot {
+            width:
+                7px;
+
+            height:
+                7px;
+
+            border-radius:
+                50%;
+
+            background:
+                var(--gold);
+
+            box-shadow:
+                0 0 12px var(--gold);
+        }
+
+
+        .hero h1 {
+            font-size:
+                clamp(45px, 8vw, 88px);
+
+            line-height:
+                0.98;
+
+            letter-spacing:
+                -4px;
+
+            font-weight:
+                900;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .hero h1 span {
+            display:
+                block;
+
+            color:
+                var(--gold);
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #c49b2e,
+                    #f4dd85,
+                    #c49b2e
+                );
+
+            -webkit-background-clip:
+                text;
+
+            background-clip:
+                text;
+
+            -webkit-text-fill-color:
+                transparent;
+        }
+
+
+        .hero-description {
+            max-width:
+                650px;
+
+            margin:
+                0 auto 35px;
+
+            color:
+                #a7a7a7;
+
+            font-size:
+                17px;
+
+            line-height:
+                1.8;
+        }
+
+
+        /* =====================================================
+           HERO BUTTONS
+           ===================================================== */
+
+        .hero-actions {
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                13px;
+
+            flex-wrap:
+                wrap;
+        }
+
+
+        .btn {
+            min-height:
+                50px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                9px;
+
+            padding:
+                0 23px;
+
+            border-radius:
+                30px;
+
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            transition:
+                var(--transition);
+
+            cursor:
+                pointer;
+        }
+
+
+        .btn-gold {
+            background:
+                var(--gold);
+
+            color:
+                #000;
+
+            box-shadow:
+                0 10px 30px
+                rgba(212,175,55,0.12);
+        }
+
+
+        .btn-gold:hover {
+            background:
+                #ffffff;
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(255,255,255,0.08);
+        }
+
+
+        .btn-outline {
+            border:
+                1px solid rgba(255,255,255,0.15);
+
+            background:
+                rgba(255,255,255,0.02);
+
+            color:
+                #ffffff;
+        }
+
+
+        .btn-outline:hover {
+            border-color:
+                var(--gold);
+
+            color:
+                var(--gold);
+
+            transform:
+                translateY(-3px);
+        }
+
+
+        /* =====================================================
+           HERO STATS
+           ===================================================== */
+
+        .hero-stats {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            max-width:
+                650px;
+
+            margin:
+                65px auto 0;
+
+            border:
+                1px solid var(--border);
+
+            background:
+                rgba(255,255,255,0.025);
+
+            border-radius:
+                18px;
+
+            overflow:
+                hidden;
+        }
+
+
+        .hero-stat {
+            padding:
+                22px 15px;
+
+            text-align:
+                center;
+
+            border-right:
+                1px solid var(--border);
+        }
+
+
+        .hero-stat:last-child {
+            border-right:
+                none;
+        }
+
+
+        .hero-stat strong {
+            display:
+                block;
+
+            font-size:
+                25px;
+
+            color:
+                var(--gold);
+
+            margin-bottom:
+                3px;
+        }
+
+
+        .hero-stat span {
+            color:
+                #858585;
+
+            font-size:
+                11px;
+
+            text-transform:
+                uppercase;
+
+            letter-spacing:
+                1px;
+        }
+
+
+        /* =====================================================
+           SECTION COMMON
+           ===================================================== */
+
+        .section {
+            padding:
+                100px 0;
+        }
+
+
+        .section-dark {
+            background:
+                #0b0b0b;
+        }
+
+
+        .section-black {
+            background:
+                #070707;
+        }
+
+
+        .section-header {
+            max-width:
+                700px;
+
+            margin:
+                0 auto 55px;
+
+            text-align:
+                center;
+        }
+
+
+        .eyebrow {
+            display:
+                inline-block;
+
+            margin-bottom:
+                12px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                2px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        .section-header h2 {
+            font-size:
+                clamp(30px, 5vw, 48px);
+
+            line-height:
+                1.1;
+
+            letter-spacing:
+                -1.5px;
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .section-header p {
+            color:
+                var(--muted);
+
+            font-size:
+                15px;
+
+            line-height:
+                1.8;
+        }
+
+
+        /* =====================================================
+           FEATURED CARS
+           ===================================================== */
+
+        .cars-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                22px;
+        }
+
+
+        .car-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    #171717,
+                    #0e0e0e
+                );
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            overflow:
+                hidden;
+
+            transition:
+                var(--transition);
+
+            position:
+                relative;
+        }
+
+
+        .car-card:hover {
+            transform:
+                translateY(-8px);
+
+            border-color:
+                var(--border-gold);
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .car-visual {
+            height:
+                235px;
+
+            position:
+                relative;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            overflow:
+                hidden;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    #303030,
+                    #111111 65%
+                );
+        }
+
+
+        .car-visual::before {
+            content:
+                "A&D";
+
+            position:
+                absolute;
+
+            top:
+                20px;
+
+            left:
+                20px;
+
+            color:
+                rgba(255,255,255,0.06);
+
+            font-size:
+                65px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                -5px;
+        }
+
+
+        .car-visual::after {
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                240px;
+
+            height:
+                70px;
+
+            bottom:
+                18px;
+
+            border-radius:
+                50%;
+
+            background:
+                rgba(0,0,0,0.6);
+
+            filter:
+                blur(10px);
+        }
+
+
+        .car-emoji {
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            font-size:
+                105px;
+
+            filter:
+                grayscale(0.8);
+
+            transition:
+                transform 0.4s ease;
+        }
+
+
+        .car-card:hover .car-emoji {
+            transform:
+                scale(1.08)
+                translateY(-5px);
+        }
+
+
+        .car-badge {
+            position:
+                absolute;
+
+            top:
+                16px;
+
+            right:
+                16px;
+
+            z-index:
+                5;
+
+            padding:
+                6px 10px;
+
+            border-radius:
+                20px;
+
+            background:
+                rgba(212,175,55,0.12);
+
+            border:
+                1px solid
+                rgba(212,175,55,0.25);
+
+            color:
+                var(--gold-light);
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        .car-content {
+            padding:
+                24px;
+        }
+
+
+        .car-content h3 {
+            font-size:
+                21px;
+
+            margin-bottom:
+                7px;
+        }
+
+
+        .car-description {
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+            line-height:
+                1.7;
+
+            min-height:
+                44px;
+
+            margin-bottom:
+                18px;
+        }
+
+
+        .car-features {
+            display:
+                flex;
+
+            flex-wrap:
+                wrap;
+
+            gap:
+                7px;
+
+            margin-bottom:
+                20px;
+        }
+
+
+        .car-feature {
+            padding:
+                6px 9px;
+
+            border-radius:
+                8px;
+
+            background:
+                #202020;
+
+            color:
+                #aaa;
+
+            font-size:
+                10px;
+        }
+
+
+        .car-footer {
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                15px;
+
+            padding-top:
+                17px;
+
+            border-top:
+                1px solid var(--border);
+        }
+
+
+        .car-price small {
+            display:
+                block;
+
+            color:
+                #777;
+
+            font-size:
+                10px;
+
+            margin-bottom:
+                2px;
+        }
+
+
+        .car-price strong {
+            color:
+                var(--gold);
+
+            font-size:
+                16px;
+        }
+
+
+        .car-book {
+            padding:
+                10px 15px;
+
+            border:
+                1px solid
+                var(--border-gold);
+
+            border-radius:
+                25px;
+
+            color:
+                var(--gold);
+
+            font-size:
+                11px;
+
+            font-weight:
+                800;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .car-book:hover {
+            background:
+                var(--gold);
+
+            color:
+                #000;
+        }
+
+
+        /* =====================================================
+           WHY US
+           ===================================================== */
+
+        .why-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                20px;
+        }
+
+
+        .why-card {
+            padding:
+                30px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                #101010;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .why-card:hover {
+            transform:
+                translateY(-6px);
+
+            border-color:
+                var(--border-gold);
+        }
+
+
+        .why-icon {
+            width:
+                55px;
+
+            height:
+                55px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                15px;
+
+            background:
+                rgba(212,175,55,0.08);
+
+            border:
+                1px solid
+                rgba(212,175,55,0.18);
+
+            font-size:
+                25px;
+
+            margin-bottom:
+                22px;
+        }
+
+
+        .why-card h3 {
+            font-size:
+                18px;
+
+            margin-bottom:
+                9px;
+        }
+
+
+        .why-card p {
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+            line-height:
+                1.75;
+        }
+
+
+        /* =====================================================
+           HOW IT WORKS
+           ===================================================== */
+
+        .steps {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap:
+                20px;
+
+            position:
+                relative;
+        }
+
+
+        .step {
+            text-align:
+                center;
+
+            position:
+                relative;
+
+            padding:
+                30px 20px;
+        }
+
+
+        .step-number {
+            width:
+                65px;
+
+            height:
+                65px;
+
+            margin:
+                0 auto 20px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            border:
+                1px solid var(--gold);
+
+            color:
+                var(--gold);
+
+            font-weight:
+                900;
+
+            font-size:
+                20px;
+
+            background:
+                #0d0d0d;
+
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        .step h3 {
+            margin-bottom:
+                9px;
+
+            font-size:
+                18px;
+        }
+
+
+        .step p {
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+            line-height:
+                1.7;
+        }
+
+
+        /* =====================================================
+           BOOKING SECTION
+           ===================================================== */
+
+        .booking-wrapper {
+            display:
+                grid;
+
+            grid-template-columns:
+                0.8fr 1.2fr;
+
+            gap:
+                30px;
+
+            align-items:
+                stretch;
+        }
+
+
+        .booking-info {
+            padding:
+                35px;
+
+            border:
+                1px solid var(--border-gold);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(212,175,55,0.10),
+                    transparent 40%
+                ),
+                #101010;
+        }
+
+
+        .booking-info h3 {
+            font-size:
+                30px;
+
+            line-height:
+                1.15;
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .booking-info > p {
+            color:
+                var(--muted);
+
+            font-size:
+                14px;
+
+            line-height:
+                1.8;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .booking-list {
+            list-style:
+                none;
+        }
+
+
+        .booking-list li {
+            display:
+                flex;
+
+            gap:
+                12px;
+
+            align-items:
+                flex-start;
+
+            padding:
+                12px 0;
+
+            color:
+                #cfcfcf;
+
+            font-size:
+                13px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.05);
+        }
+
+
+        .booking-list li:last-child {
+            border-bottom:
+                none;
+        }
+
+
+        .booking-list-icon {
+            color:
+                var(--gold);
+
+            font-weight:
+                900;
+        }
+
+
+        .booking-form {
+            padding:
+                32px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                #111111;
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .booking-form h3 {
+            font-size:
+                23px;
+
+            margin-bottom:
+                25px;
+        }
+
+
+        .form-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap:
+                16px;
+        }
+
+
+        .form-group {
+            display:
+                flex;
+
+            flex-direction:
+                column;
+        }
+
+
+        .form-group.full {
+            grid-column:
+                1 / -1;
+        }
+
+
+        .form-group label {
+            margin-bottom:
+                7px;
+
+            color:
+                #aaa;
+
+            font-size:
+                11px;
+
+            font-weight:
+                700;
+        }
+
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width:
+                100%;
+
+            border:
+                1px solid #292929;
+
+            background:
+                #090909;
+
+            color:
+                #ffffff;
+
+            border-radius:
+                10px;
+
+            padding:
+                13px 14px;
+
+            font-size:
+                13px;
+
+            outline:
+                none;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color:
+                #555;
+        }
+
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color:
+                var(--gold);
+
+            box-shadow:
+                0 0 0 3px
+                rgba(212,175,55,0.06);
+        }
+
+
+        .form-group textarea {
+            min-height:
+                100px;
+
+            resize:
+                vertical;
+        }
+
+
+        .form-submit {
+            width:
+                100%;
+
+            margin-top:
+                20px;
+
+            min-height:
+                52px;
+
+            border-radius:
+                30px;
+
+            background:
+                var(--gold);
+
+            color:
+                #000;
+
+            font-size:
+                13px;
+
+            font-weight:
+                900;
+
+            cursor:
+                pointer;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .form-submit:hover {
+            background:
+                #ffffff;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =====================================================
+           CONTACT SECTION
+           ===================================================== */
+
+        .contact-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap:
+                20px;
+        }
+
+
+        .contact-card {
+            position:
+                relative;
+
+            padding:
+                35px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                var(--radius);
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #151515,
+                    #0c0c0c
+                );
+
+            overflow:
+                hidden;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .contact-card::before {
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                180px;
+
+            height:
+                180px;
+
+            top:
+                -90px;
+
+            right:
+                -90px;
+
+            border-radius:
+                50%;
+
+            border:
+                1px solid
+                rgba(212,175,55,0.08);
+        }
+
+
+        .contact-card:hover {
+            transform:
+                translateY(-5px);
+
+            border-color:
+                var(--border-gold);
+        }
+
+
+        .contact-icon {
+            font-size:
+                28px;
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .contact-card h3 {
+            font-size:
+                19px;
+
+            margin-bottom:
+                6px;
+        }
+
+
+        .contact-card p {
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+            margin-bottom:
+                20px;
+        }
+
+
+        .whatsapp-link {
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            padding:
+                12px 17px;
+
+            border-radius:
+                30px;
+
+            background:
+                #25D366;
+
+            color:
+                #000;
+
+            font-size:
+                12px;
+
+            font-weight:
+                900;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .whatsapp-link:hover {
+            background:
+                #ffffff;
+
+            transform:
+                translateY(-2px);
+        }
+
+
+        /* =====================================================
+           CTA
+           ===================================================== */
+
+        .cta {
+            padding:
+                100px 0;
+
+            background:
+                #0b0b0b;
+        }
+
+
+        .cta-box {
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            padding:
+                70px 35px;
+
+            text-align:
+                center;
+
+            border:
+                1px solid var(--border-gold);
+
+            border-radius:
+                28px;
+
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(212,175,55,0.10),
+                    transparent 55%
+                ),
+                #101010;
+        }
+
+
+        .cta-box::before {
+            content:
+                "";
+
+            position:
+                absolute;
+
+            width:
+                350px;
+
+            height:
+                350px;
+
+            top:
+                -220px;
+
+            left:
+                -100px;
+
+            border-radius:
+                50%;
+
+            border:
+                1px solid
+                rgba(212,175,55,0.10);
+        }
+
+
+        .cta-box h2 {
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            font-size:
+                clamp(30px, 5vw, 50px);
+
+            margin-bottom:
+                15px;
+        }
+
+
+        .cta-box p {
+            position:
+                relative;
+
+            z-index:
+                2;
+
+            max-width:
+                600px;
+
+            margin:
+                0 auto 28px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                14px;
+
+            line-height:
+                1.8;
+        }
+
+
+        .cta-box .btn {
+            position:
+                relative;
+
+            z-index:
+                2;
+        }
+
+
+        /* =====================================================
+           FOOTER
+           ===================================================== */
+
+        .footer {
+            padding:
+                60px 0 25px;
+
+            background:
+                #050505;
+
+            border-top:
+                1px solid rgba(255,255,255,0.06);
+        }
+
+
+        .footer-grid {
+            display:
+                grid;
+
+            grid-template-columns:
+                1.5fr 1fr 1fr;
+
+            gap:
+                40px;
+
+            padding-bottom:
+                45px;
+        }
+
+
+        .footer-about p {
+            max-width:
+                350px;
+
+            color:
+                #777;
+
+            font-size:
+                13px;
+
+            line-height:
+                1.8;
+
+            margin-top:
+                15px;
+        }
+
+
+        .footer-title {
+            font-size:
+                13px;
+
+            font-weight:
+                800;
+
+            color:
+                #ffffff;
+
+            margin-bottom:
+                17px;
+        }
+
+
+        .footer-links {
+            list-style:
+                none;
+        }
+
+
+        .footer-links li {
+            margin-bottom:
+                11px;
+        }
+
+
+        .footer-links a {
+            color:
+                #777;
+
+            font-size:
+                12px;
+
+            transition:
+                var(--transition);
+        }
+
+
+        .footer-links a:hover {
+            color:
+                var(--gold);
+        }
+
+
+        .footer-contact {
+            color:
+                #777;
+
+            font-size:
+                12px;
+
+            line-height:
+                1.9;
+        }
+
+
+        .footer-contact strong {
+            color:
+                #ccc;
+        }
+
+
+        .footer-bottom {
+            padding-top:
+                22px;
+
+            border-top:
+                1px solid rgba(255,255,255,0.06);
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap:
+                20px;
+        }
+
+
+        .footer-bottom p {
+            color:
+                #555;
+
+            font-size:
+                11px;
+        }
+
+
+        .footer-bottom a {
+            color:
+                #777;
+
+            font-size:
+                11px;
+        }
+
+
+        .footer-bottom a:hover {
+            color:
+                var(--gold);
+        }
+
+
+        /* =====================================================
+           FLOATING WHATSAPP
+           ===================================================== */
+
+        .floating-whatsapp {
+            position:
+                fixed;
+
+            right:
+                20px;
+
+            bottom:
+                20px;
+
+            width:
+                60px;
+
+            height:
+                60px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border-radius:
+                50%;
+
+            background:
+                #25D366;
+
+            color:
+                #000;
+
+            font-size:
+                27px;
+
+            z-index:
+                9000;
+
+            box-shadow:
+                0 10px 35px
+                rgba(0,0,0,0.4);
+
+            transition:
+                var(--transition);
+        }
+
+
+        .floating-whatsapp:hover {
+            transform:
+                scale(1.08)
+                translateY(-3px);
+
+            background:
+                #ffffff;
+        }
+
+
+        .floating-whatsapp::before {
+            content:
+                "";
+
+            position:
+                absolute;
+
+            inset:
+                -6px;
+
+            border:
+                1px solid
+                rgba(37,211,102,0.25);
+
+            border-radius:
+                50%;
+
+            animation:
+                whatsappPulse 2s infinite;
+        }
+
+
+        @keyframes whatsappPulse {
+
+            0% {
+                transform:
+                    scale(0.95);
+
+                opacity:
+                    0.8;
+            }
+
+            70% {
+                transform:
+                    scale(1.15);
+
+                opacity:
+                    0;
+            }
+
+            100% {
+                transform:
+                    scale(1.15);
+
+                opacity:
+                    0;
+            }
+        }
+
+
+        /* =====================================================
+           BACK TO TOP
+           ===================================================== */
+
+        .back-top {
+            position:
+                fixed;
+
+            right:
+                25px;
+
+            bottom:
+                95px;
+
+            width:
+                42px;
+
+            height:
+                42px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                50%;
+
+            background:
+                #151515;
+
+            color:
+                #ffffff;
+
+            font-size:
+                17px;
+
+            cursor:
+                pointer;
+
+            z-index:
+                8999;
+
+            opacity:
+                0;
+
+            visibility:
+                hidden;
+
+            transform:
+                translateY(10px);
+
+            transition:
+                var(--transition);
+        }
+
+
+        .back-top.show {
+            opacity:
+                1;
+
+            visibility:
+                visible;
+
+            transform:
+                translateY(0);
+        }
+
+
+        .back-top:hover {
+            color:
+                #000;
+
+            background:
+                var(--gold);
+
+            border-color:
+                var(--gold);
+        }
+
+
+        /* =====================================================
+           TOAST
+           ===================================================== */
+
+        .toast {
+            position:
+                fixed;
+
+            left:
+                50%;
+
+            bottom:
+                30px;
+
+            transform:
+                translate(-50%, 100px);
+
+            padding:
+                13px 20px;
+
+            border:
+                1px solid var(--border-gold);
+
+            border-radius:
+                30px;
+
+            background:
+                #151515;
+
+            color:
+                #ffffff;
+
+            font-size:
+                12px;
+
+            font-weight:
+                700;
+
+            z-index:
+                10000;
+
+            opacity:
+                0;
+
+            transition:
+                all 0.35s ease;
+
+            box-shadow:
+                var(--shadow);
+        }
+
+
+        .toast.show {
+            opacity:
+                1;
+
+            transform:
+                translate(-50%, 0);
+        }
+
+
+        /* =====================================================
+           REVEAL ANIMATION
+           ===================================================== */
+
+        .reveal {
+            opacity:
+                0;
+
+            transform:
+                translateY(25px);
+
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s ease;
+        }
+
+
+        .reveal.visible {
+            opacity:
+                1;
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE - TABLET
+           ===================================================== */
+
+        @media (max-width: 950px) {
+
+            .desktop-nav {
+                gap:
+                    18px;
+            }
+
+
+            .cars-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .why-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .booking-wrapper {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .footer-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE - MOBILE
+           ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .container {
+                width:
+                    min(
+                        calc(100% - 28px),
+                        var(--max-width)
+                    );
+            }
+
+
+            .header,
+            .nav {
+                height:
+                    70px;
+            }
+
+
+            .mobile-nav {
+                top:
+                    70px;
+            }
+
+
+            .desktop-nav {
+                display:
+                    none;
+            }
+
+
+            .menu-toggle {
+                display:
+                    flex;
+            }
+
+
+            .hero {
+                padding:
+                    125px 0 75px;
+
+                min-height:
+                    auto;
+            }
+
+
+            .hero h1 {
+                font-size:
+                    clamp(43px, 14vw, 65px);
+
+                letter-spacing:
+                    -3px;
+            }
+
+
+            .hero-description {
+                font-size:
+                    14px;
+            }
+
+
+            .hero-stats {
+                grid-template-columns:
+                    repeat(3, 1fr);
+
+                margin-top:
+                    45px;
+            }
+
+
+            .hero-stat {
+                padding:
+                    17px 8px;
+            }
+
+
+            .hero-stat strong {
+                font-size:
+                    19px;
+            }
+
+
+            .hero-stat span {
+                font-size:
+                    8px;
+            }
+
+
+            .section {
+                padding:
+                    75px 0;
+            }
+
+
+            .cars-grid,
+            .why-grid,
+            .contact-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .steps {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .step {
+                padding:
+                    15px 20px 25px;
+            }
+
+
+            .form-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .form-group.full {
+                grid-column:
+                    auto;
+            }
+
+
+            .booking-form,
+            .booking-info {
+                padding:
+                    24px;
+            }
+
+
+            .footer-grid {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .footer-bottom {
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+            }
+
+
+            .floating-whatsapp {
+                width:
+                    55px;
+
+                height:
+                    55px;
+
+                right:
+                    15px;
+
+                bottom:
+                    15px;
+            }
+
+
+            .back-top {
+                right:
+                    19px;
+
+                bottom:
+                    82px;
+            }
+
+        }
+
+
+        /* =====================================================
+           SMALL MOBILE
+           ===================================================== */
+
+        @media (max-width: 420px) {
+
+            .logo {
+                font-size:
+                    17px;
+            }
+
+
+            .logo-mark {
+                width:
+                    37px;
+
+                height:
+                    37px;
+            }
+
+
+            .hero-actions {
+                flex-direction:
+                    column;
+            }
+
+
+            .hero-actions .btn {
+                width:
+                    100%;
+            }
+
+
+            .hero-stats {
+                grid-template-columns:
+                    1fr;
+            }
+
+
+            .hero-stat {
+                border-right:
+                    none;
+
+                border-bottom:
+                    1px solid var(--border);
+            }
+
+
+            .hero-stat:last-child {
+                border-bottom:
+                    none;
+            }
+
+
+            .car-visual {
+                height:
+                    210px;
+            }
+
+
+            .cta-box {
+                padding:
+                    55px 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header
+        class="header"
+        id="header"
+    >
+
+        <div class="container">
+
+            <div class="nav">
+
+
+                <!-- LOGO -->
+
+                <a
+                    href="#home"
+                    class="logo"
+                    aria-label="A&D Wheels Home"
+                >
+
+                    <div class="logo-mark">
+                        A&D
+                    </div>
+
+                    <div class="logo-text">
+                        A<span>&</span>D WHEELS
+                    </div>
+
+                </a>
+
+
+                <!-- DESKTOP NAV -->
+
+                <nav class="desktop-nav">
+
+                    <a href="#home">
+                        Home
+                    </a>
+
+                    <a href="#cars">
+                        Cars
+                    </a>
+
+                    <a href="#why-us">
+                        Why Us
+                    </a>
+
+                    <a href="#how-it-works">
+                        How It Works
+                    </a>
+
+                    <a href="#booking">
+                        Booking
+                    </a>
+
+                    <a
+                        href="#contact"
+                        class="nav-contact"
+                    >
+                        Contact
+                    </a>
+
+                </nav>
+
+
+                <!-- MOBILE BUTTON -->
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open Menu"
+                >
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         MOBILE NAV
+         ========================================================= -->
+
+    <div
+        class="mobile-nav"
+        id="mobileNav"
+    >
+
+        <a href="#home">
+            Home
+        </a>
+
+        <a href="#cars">
+            Cars
+        </a>
+
+        <a href="#why-us">
+            Why Us
+        </a>
+
+        <a href="#how-it-works">
+            How It Works
+        </a>
+
+        <a href="#booking">
+            Booking
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+    </div>
+
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="container">
+
+                <div class="hero-content reveal">
+
+
+                    <div class="hero-badge">
+
+                        <span class="hero-badge-dot"></span>
+
+                        Premium Car Rental Experience
+
+                    </div>
+
+
+                    <h1>
+
+                        Quiet Luxury
+
+                        <span>
+                            On Wheels.
+                        </span>
+
+                    </h1>
+
+
+                    <p class="hero-description">
+
+                        Drive at your pace.
+                        Choose your ride.
+                        Enjoy a smooth and effortless
+                        car rental experience with
+                        A&D Wheels.
+
+                    </p>
+
+
+                    <div class="hero-actions">
+
+                        <a
+                            href="https://wa.me/918076552146?text=Hello%20A%26D%20Wheels%2C%20I%20want%20to%20book%20a%20car."
+                            target="_blank"
+                            rel="noopener"
+                            class="btn btn-gold"
+                        >
+
+                            💬
+
+                            Book on WhatsApp
+
+                        </a>
+
+
+                        <a
+                            href="#cars"
+                            class="btn btn-outline"
+                        >
+
+                            Explore Cars
+
+                            ↓
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="hero-stats">
+
+
+                        <div class="hero-stat">
+
+                            <strong>
+                                Easy
+                            </strong>
+
+                            <span>
+                                Booking
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <strong>
+                                Premium
+                            </strong>
+
+                            <span>
+                                Experience
+                            </span>
+
+                        </div>
+
+
+                        <div class="hero-stat">
+
+                            <strong>
+                                Direct
+                            </strong>
+
+                            <span>
+                                WhatsApp
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CARS
+             ===================================================== -->
+
+        <section
+            class="section section-dark"
+            id="cars"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <span class="eyebrow">
+                        Our Fleet
+                    </span>
+
+                    <h2>
+                        Choose Your Ride
+                    </h2>
+
+                    <p>
+                        From comfortable city cars to premium
+                        rides, choose the vehicle that fits
+                        your journey.
+                    </p>
+
+                </div>
+
+
+                <div class="cars-grid">
+
+
+                    <!-- CAR 1 -->
+
+                    <article class="car-card reveal">
+
+                        <div class="car-visual">
+
+                            <span class="car-badge">
+                                Popular
+                            </span>
+
+                            <div class="car-emoji">
+                                🚘
+                            </div>
+
+                        </div>
+
+
+                        <div class="car-content">
+
+                            <h3>
+                                Premium Sedan
+                            </h3>
+
+                            <p class="car-description">
+                                A comfortable and stylish
+                                option for city drives,
+                                business trips and daily travel.
+                            </p>
+
+
+                            <div class="car-features">
+
+                                <span class="car-feature">
+                                    Comfortable
+                                </span>
+
+                                <span class="car-feature">
+                                    AC
+                                </span>
+
+                                <span class="car-feature">
+                                    5 Seater
+                                </span>
+
+                            </div>
+
+
+                            <div class="car-footer">
+
+                                <div class="car-price">
+
+                                    <small>
+                                        Rental
+                                    </small>
+
+                                    <strong>
+                                        Contact for Price
+                                    </strong>
+
+                                </div>
+
+
+                                <a
+                                    href="https://wa.me/918076552146?text=Hello%20A%26D%20Wheels%2C%20I%20am%20interested%20in%20the%20Premium%20Sedan."
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="car-book"
+                                >
+                                    Enquire
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CAR 2 -->
+
+                    <article class="car-card reveal">
+
+                        <div class="car-visual">
+
+                            <span class="car-badge">
+                                Family
+                            </span>
+
+                            <div class="car-emoji">
+                                🚙
+                            </div>
+
+                        </div>
+
+
+                        <div class="car-content">
+
+                            <h3>
+                                Premium SUV
+                            </h3>
+
+                            <p class="car-description">
+                                Spacious and comfortable for
+                                family trips, weekend travel
+                                and longer journeys.
+                            </p>
+
+
+                            <div class="car-features">
+
+                                <span class="car-feature">
+                                    Spacious
+                                </span>
+
+                                <span class="car-feature">
+                                    AC
+                                </span>
+
+                                <span class="car-feature">
+                                    Family
+                                </span>
+
+                            </div>
+
+
+                            <div class="car-footer">
+
+                                <div class="car-price">
+
+                                    <small>
+                                        Rental
+                                    </small>
+
+                                    <strong>
+                                        Contact for Price
+                                    </strong>
+
+                                </div>
+
+
+                                <a
+                                    href="https://wa.me/919340407569?text=Hello%20A%26D%20Wheels%2C%20I%20am%20interested%20in%20the%20Premium%20SUV."
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="car-book"
+                                >
+                                    Enquire
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- CAR 3 -->
+
+                    <article class="car-card reveal">
+
+                        <div class="car-visual">
+
+                            <span class="car-badge">
+                                Luxury
+                            </span>
+
+                            <div class="car-emoji">
+                                🏎️
+                            </div>
+
+                        </div>
+
+
+                        <div class="car-content">
+
+                            <h3>
+                                Luxury Car
+                            </h3>
+
+                            <p class="car-description">
+                                Make special occasions,
+                                events and premium journeys
+                                even more memorable.
+                            </p>
+
+
+                            <div class="car-features">
+
+                                <span class="car-feature">
+                                    Premium
+                                </span>
+
+                                <span class="car-feature">
+                                    Luxury
+                                </span>
+
+                                <span class="car-feature">
+                                    Special Events
+                                </span>
+
+                            </div>
+
+
+                            <div class="car-footer">
+
+                                <div class="car-price">
+
+                                    <small>
+                                        Rental
+                                    </small>
+
+                                    <strong>
+                                        Contact for Price
+                                    </strong>
+
+                                </div>
+
+
+                                <a
+                                    href="https://wa.me/918076552146?text=Hello%20A%26D%20Wheels%2C%20I%20am%20interested%20in%20the%20Luxury%20Car."
+                                    target="_blank"
+                                    rel="noopener"
+                                    class="car-book"
+                                >
+                                    Enquire
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             WHY US
+             ===================================================== -->
+
+        <section
+            class="section section-black"
+            id="why-us"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <span class="eyebrow">
+                        Why A&D Wheels
+                    </span>
+
+                    <h2>
+                        Simple. Premium. Reliable.
+                    </h2>
+
+                    <p>
+                        We keep the rental process simple so
+                        you can focus on enjoying the journey.
+                    </p>
+
+                </div>
+
+
+                <div class="why-grid">
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            🚗
+                        </div>
+
+                        <h3>
+                            Quality Cars
+                        </h3>
+
+                        <p>
+                            Choose from a range of comfortable
+                            and well-presented vehicles suited
+                            to different types of journeys.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            ⚡
+                        </div>
+
+                        <h3>
+                            Easy Booking
+                        </h3>
+
+                        <p>
+                            No complicated process. Send your
+                            booking details directly through
+                            WhatsApp and get in touch quickly.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            💬
+                        </div>
+
+                        <h3>
+                            Direct Support
+                        </h3>
+
+                        <p>
+                            Speak directly with A&D Wheels
+                            through WhatsApp for enquiries
+                            and booking assistance.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            ✨
+                        </div>
+
+                        <h3>
+                            Premium Experience
+                        </h3>
+
+                        <p>
+                            Our goal is to make every step
+                            feel straightforward, comfortable
+                            and professional.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            🛣️
+                        </div>
+
+                        <h3>
+                            Drive Your Way
+                        </h3>
+
+                        <p>
+                            Pick the car that suits your plans
+                            and enjoy the freedom of travelling
+                            at your own pace.
+                        </p>
+
+                    </div>
+
+
+                    <div class="why-card reveal">
+
+                        <div class="why-icon">
+                            ❤️
+                        </div>
+
+                        <h3>
+                            Customer First
+                        </h3>
+
+                        <p>
+                            We focus on clear communication and
+                            a smooth experience from enquiry
+                            to booking.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             HOW IT WORKS
+             ===================================================== -->
+
+        <section
+            class="section section-dark"
+            id="how-it-works"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <span class="eyebrow">
+                        How It Works
+                    </span>
+
+                    <h2>
+                        Book In Three Simple Steps
+                    </h2>
+
+                    <p>
+                        Getting started is quick and simple.
+                    </p>
+
+                </div>
+
+
+                <div class="steps">
+
+
+                    <div class="step reveal">
+
+                        <div class="step-number">
+                            01
+                        </div>
+
+                        <h3>
+                            Choose Your Car
+                        </h3>
+
+                        <p>
+                            Explore the available options
+                            and select the vehicle that
+                            suits your journey.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step reveal">
+
+                        <div class="step-number">
+                            02
+                        </div>
+
+                        <h3>
+                            Send Your Details
+                        </h3>
+
+                        <p>
+                            Fill the booking form and
+                            continue directly to WhatsApp.
+                        </p>
+
+                    </div>
+
+
+                    <div class="step reveal">
+
+                        <div class="step-number">
+                            03
+                        </div>
+
+                        <h3>
+                            Confirm Your Booking
+                        </h3>
+
+                        <p>
+                            Our team can discuss availability,
+                            pricing and booking details with you.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             BOOKING
+             ===================================================== -->
+
+        <section
+            class="section section-black"
+            id="booking"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <span class="eyebrow">
+                        Reserve Your Ride
+                    </span>
+
+                    <h2>
+                        Make A Booking
+                    </h2>
+
+                    <p>
+                        Enter your details and send the
+                        booking request directly on WhatsApp.
+                    </p>
+
+                </div>
+
+
+                <div class="booking-wrapper">
+
+
+                    <!-- BOOKING INFO -->
+
+                    <div class="booking-info reveal">
+
+                        <h3>
+                            Ready To Drive?
+                        </h3>
+
+                        <p>
+                            Tell us what you need and we'll
+                            continue the conversation on
+                            WhatsApp.
+                        </p>
+
+
+                        <ul class="booking-list">
+
+                            <li>
+
+                                <span class="booking-list-icon">
+                                    ✓
+                                </span>
+
+                                Select your preferred car
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="booking-list-icon">
+                                    ✓
+                                </span>
+
+                                Choose your booking date
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="booking-list-icon">
+                                    ✓
+                                </span>
+
+                                Add your contact details
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="booking-list-icon">
+                                    ✓
+                                </span>
+
+                                Send the request on WhatsApp
+
+                            </li>
+
+
+                            <li>
+
+                                <span class="booking-list-icon">
+                                    ✓
+                                </span>
+
+                                Discuss availability and price
+
+                            </li>
+
+                        </ul>
+
+                    </div>
+
+
+                    <!-- BOOKING FORM -->
+
+                    <div class="booking-form reveal">
+
+                        <h3>
+                            Booking Details
+                        </h3>
+
+
+                        <form id="bookingForm">
+
+
+                            <div class="form-grid">
+
+
+                                <!-- NAME -->
+
+                                <div class="form-group">
+
+                                    <label for="customerName">
+                                        Your Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="customerName"
+                                        placeholder="Enter your name"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- PHONE -->
+
+                                <div class="form-group">
+
+                                    <label for="customerPhone">
+                                        Phone Number
+                                    </label>
+
+                                    <input
+                                        type="tel"
+                                        id="customerPhone"
+                                        placeholder="Enter phone number"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- CAR -->
+
+                                <div class="form-group">
+
+                                    <label for="carType">
+                                        Car Type
+                                    </label>
+
+                                    <select
+                                        id="carType"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Select a car
+                                        </option>
+
+                                        <option value="Premium Sedan">
+                                            Premium Sedan
+                                        </option>
+
+                                        <option value="Premium SUV">
+                                            Premium SUV
+                                        </option>
+
+                                        <option value="Luxury Car">
+                                            Luxury Car
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- DATE -->
+
+                                <div class="form-group">
+
+                                    <label for="bookingDate">
+                                        Booking Date
+                                    </label>
+
+                                    <input
+                                        type="date"
+                                        id="bookingDate"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <!-- TIME -->
+
+                                <div class="form-group">
+
+                                    <label for="bookingTime">
+                                        Preferred Time
+                                    </label>
+
+                                    <input
+                                        type="time"
+                                        id="bookingTime"
+                                    >
+
+                                </div>
+
+
+                                <!-- DURATION -->
+
+                                <div class="form-group">
+
+                                    <label for="duration">
+                                        Rental Duration
+                                    </label>
+
+                                    <select
+                                        id="duration"
+                                    >
+
+                                        <option value="Not specified">
+                                            Select duration
+                                        </option>
+
+                                        <option value="Few hours">
+                                            Few hours
+                                        </option>
+
+                                        <option value="1 Day">
+                                            1 Day
+                                        </option>
+
+                                        <option value="2 Days">
+                                            2 Days
+                                        </option>
+
+                                        <option value="3 Days">
+                                            3 Days
+                                        </option>
+
+                                        <option value="4+ Days">
+                                            4+ Days
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <!-- MESSAGE -->
+
+                                <div class="form-group full">
+
+                                    <label for="customerMessage">
+                                        Additional Message
+                                    </label>
+
+                                    <textarea
+                                        id="customerMessage"
+                                        placeholder="Tell us anything about your trip or requirements..."
+                                    ></textarea>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <button
+                                type="submit"
+                                class="form-submit"
+                            >
+
+                                💬
+                                Continue On WhatsApp
+
+                            </button>
+
+
+                        </form>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CONTACT
+             ===================================================== -->
+
+        <section
+            class="section section-dark"
+            id="contact"
+        >
+
+            <div class="container">
+
+
+                <div class="section-header reveal">
+
+                    <span class="eyebrow">
+                        Get In Touch
+                    </span>
+
+                    <h2>
+                        Talk To A&D Wheels
+                    </h2>
+
+                    <p>
+                        Choose either WhatsApp number
+                        to contact us directly.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-grid">
+
+
+                    <!-- NUMBER 1 -->
+
+                    <div class="contact-card reveal">
+
+                        <div class="contact-icon">
+                            💬
+                        </div>
+
+                        <h3>
+                            WhatsApp
+                        </h3>
+
+                        <p>
+                            8076552146
+                        </p>
+
+                        <a
+                            href="https://wa.me/918076552146"
+                            target="_blank"
+                            rel="noopener"
+                            class="whatsapp-link"
+                        >
+
+                            WhatsApp Now
+
+                            →
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- NUMBER 2 -->
+
+                    <div class="contact-card reveal">
+
+                        <div class="contact-icon">
+                            💬
+                        </div>
+
+                        <h3>
+                            WhatsApp
+                        </h3>
+
+                        <p>
+                            9340407569
+                        </p>
+
+                        <a
+                            href="https://wa.me/919340407569"
+                            target="_blank"
+                            rel="noopener"
+                            class="whatsapp-link"
+                        >
+
+                            WhatsApp Now
+
+                            →
+
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             CTA
+             ===================================================== -->
+
+        <section class="cta">
+
+            <div class="container">
+
+                <div class="cta-box reveal">
+
+                    <h2>
+                        Your Next Drive Starts Here.
+                    </h2>
+
+                    <p>
+                        Choose your ride, send your details
+                        and connect with A&D Wheels on WhatsApp.
+                    </p>
+
+
+                    <a
+                        href="https://wa.me/918076552146?text=Hello%20A%26D%20Wheels%2C%20I%20want%20to%20make%20a%20booking."
+                        target="_blank"
+                        rel="noopener"
+                        class="btn btn-gold"
+                    >
+
+                        💬
+
+                        Start Your Booking
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+
+            <div class="footer-grid">
+
+
+                <!-- ABOUT -->
+
+                <div class="footer-about">
+
+                    <a
+                        href="#home"
+                        class="logo"
+                    >
+
+                        <div class="logo-mark">
+                            A&D
+                        </div>
+
+                        <div class="logo-text">
+                            A<span>&</span>D WHEELS
+                        </div>
+
+                    </a>
+
+
+                    <p>
+                        Quiet luxury on wheels.
+                        Drive at your pace with
+                        A&D Wheels.
+                    </p>
+
+                </div>
+
+
+                <!-- QUICK LINKS -->
+
+                <div>
+
+                    <div class="footer-title">
+                        Quick Links
+                    </div>
+
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="#home">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#cars">
+                                Our Cars
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#why-us">
+                                Why Us
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#booking">
+                                Booking
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="#contact">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- CONTACT -->
+
+                <div>
+
+                    <div class="footer-title">
+                        Contact
+                    </div>
+
+
+                    <div class="footer-contact">
+
+                        <strong>
+                            WhatsApp 1
+                        </strong>
+
+                        <br>
+
+                        8076552146
+
+                        <br><br>
+
+                        <strong>
+                            WhatsApp 2
+                        </strong>
+
+                        <br>
+
+                        9340407569
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 A&D Wheels.
+                    All Rights Reserved.
+                </p>
+
+
+                <a href="#home">
+                    Back to top ↑
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================================
+         FLOATING WHATSAPP
+         ========================================================= -->
+
+    <a
+        href="https://wa.me/918076552146?text=Hello%20A%26D%20Wheels%2C%20I%20want%20to%20make%20a%20booking."
+        target="_blank"
+        rel="noopener"
+        class="floating-whatsapp"
+        aria-label="Contact A&D Wheels on WhatsApp"
+    >
+
+        💬
+
+    </a>
+
+
+    <!-- =========================================================
+         BACK TO TOP
+         ========================================================= -->
+
+    <button
+        class="back-top"
+        id="backTop"
+        aria-label="Back to top"
+    >
+
+        ↑
+
+    </button>
+
+
+    <!-- =========================================================
+         TOAST
+         ========================================================= -->
+
+    <div
+        class="toast"
+        id="toast"
+    >
+        Opening WhatsApp...
+    </div>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+
+        /* =====================================================
+           WHATSAPP NUMBERS
+           ===================================================== */
+
+        const WHATSAPP_PRIMARY =
+            "918076552146";
+
+        const WHATSAPP_SECONDARY =
+            "919340407569";
+
+
+        /* =====================================================
+           HEADER SCROLL
+           ===================================================== */
+
+        const header =
+            document.getElementById("header");
+
+        const backTop =
+            document.getElementById("backTop");
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                if (window.scrollY > 40) {
+
+                    header.classList.add(
+                        "scrolled"
+                    );
+
+                    backTop.classList.add(
+                        "show"
+                    );
+
+                } else {
+
+                    header.classList.remove(
+                        "scrolled"
+                    );
+
+                    backTop.classList.remove(
+                        "show"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           BACK TO TOP
+           ===================================================== */
+
+        backTop.addEventListener(
+            "click",
+            function () {
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+
+            }
+        );
+
+
+        /* =====================================================
+           MOBILE MENU
+           ===================================================== */
+
+        const menuToggle =
+            document.getElementById("menuToggle");
+
+        const mobileNav =
+            document.getElementById("mobileNav");
+
+
+        menuToggle.addEventListener(
+            "click",
+            function () {
+
+                menuToggle.classList.toggle(
+                    "active"
+                );
+
+                mobileNav.classList.toggle(
+                    "active"
+                );
+
+                document.body.classList.toggle(
+                    "menu-open"
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           CLOSE MOBILE MENU ON LINK CLICK
+           ===================================================== */
+
+        const mobileLinks =
+            mobileNav.querySelectorAll("a");
+
+
+        mobileLinks.forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        menuToggle.classList.remove(
+                            "active"
+                        );
+
+                        mobileNav.classList.remove(
+                            "active"
+                        );
+
+                        document.body.classList.remove(
+                            "menu-open"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           REVEAL ANIMATION
+           ===================================================== */
+
+        const revealElements =
+            document.querySelectorAll(".reveal");
+
+
+        const revealObserver =
+            new IntersectionObserver(
+                function (entries) {
+
+                    entries.forEach(
+                        function (entry) {
+
+                            if (
+                                entry.isIntersecting
+                            ) {
+
+                                entry.target.classList.add(
+                                    "visible"
+                                );
+
+                                revealObserver.unobserve(
+                                    entry.target
+                                );
+
+                            }
+
+                        }
+                    );
+
+                },
+                {
+                    threshold: 0.12
+                }
+            );
+
+
+        revealElements.forEach(
+            function (element) {
+
+                revealObserver.observe(
+                    element
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           TOAST FUNCTION
+           ===================================================== */
+
+        const toast =
+            document.getElementById("toast");
+
+
+        function showToast(message) {
+
+            toast.textContent =
+                message;
+
+            toast.classList.add(
+                "show"
+            );
+
+
+            setTimeout(
+                function () {
+
+                    toast.classList.remove(
+                        "show"
+                    );
+
+                },
+                2500
+            );
+
+        }
+
+
+        /* =====================================================
+           BOOKING FORM
+           ===================================================== */
+
+        const bookingForm =
+            document.getElementById(
+                "bookingForm"
+            );
+
+
+        bookingForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                /* ---------------------------------------------
+                   GET FORM VALUES
+                   --------------------------------------------- */
+
+                const name =
+                    document.getElementById(
+                        "customerName"
+                    ).value.trim();
+
+
+                const phone =
+                    document.getElementById(
+                        "customerPhone"
+                    ).value.trim();
+
+
+                const car =
+                    document.getElementById(
+                        "carType"
+                    ).value;
+
+
+                const date =
+                    document.getElementById(
+                        "bookingDate"
+                    ).value;
+
+
+                const time =
+                    document.getElementById(
+                        "bookingTime"
+                    ).value;
+
+
+                const duration =
+                    document.getElementById(
+                        "duration"
+                    ).value;
+
+
+                const message =
+                    document.getElementById(
+                        "customerMessage"
+                    ).value.trim();
+
+
+                /* ---------------------------------------------
+                   VALIDATION
+                   --------------------------------------------- */
+
+                if (!name) {
+
+                    showToast(
+                        "Please enter your name."
+                    );
+
+                    return;
+
+                }
+
+
+                if (!phone) {
+
+                    showToast(
+                        "Please enter your phone number."
+                    );
+
+                    return;
+
+                }
+
+
+                if (!car) {
+
+                    showToast(
+                        "Please select a car."
+                    );
+
+                    return;
+
+                }
+
+
+                if (!date) {
+
+                    showToast(
+                        "Please select a booking date."
+                    );
+
+                    return;
+
+                }
+
+
+                /* ---------------------------------------------
+                   CREATE WHATSAPP MESSAGE
+                   --------------------------------------------- */
+
+                let whatsappMessage =
+                    "Hello A&D Wheels!%0A%0A";
+
+
+                whatsappMessage +=
+                    "*New Booking Request*%0A%0A";
+
+
+                whatsappMessage +=
+                    "Name: " +
+                    encodeURIComponent(name) +
+                    "%0A";
+
+
+                whatsappMessage +=
+                    "Phone: " +
+                    encodeURIComponent(phone) +
+                    "%0A";
+
+
+                whatsappMessage +=
+                    "Car: " +
+                    encodeURIComponent(car) +
+                    "%0A";
+
+
+                whatsappMessage +=
+                    "Date: " +
+                    encodeURIComponent(date) +
+                    "%0A";
+
+
+                if (time) {
+
+                    whatsappMessage +=
+                        "Preferred Time: " +
+                        encodeURIComponent(time) +
+                        "%0A";
+
+                }
+
+
+                whatsappMessage +=
+                    "Duration: " +
+                    encodeURIComponent(duration) +
+                    "%0A";
+
+
+                if (message) {
+
+                    whatsappMessage +=
+                        "Message: " +
+                        encodeURIComponent(message) +
+                        "%0A";
+
+                }
+
+
+                whatsappMessage +=
+                    "%0AThank you.";
+
+
+                /* ---------------------------------------------
+                   OPEN WHATSAPP
+                   --------------------------------------------- */
+
+                const whatsappURL =
+                    "https://wa.me/" +
+                    WHATSAPP_PRIMARY +
+                    "?text=" +
+                    whatsappMessage;
+
+
+                showToast(
+                    "Opening WhatsApp..."
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        window.open(
+                            whatsappURL,
+                            "_blank"
+                        );
+
+                    },
+                    400
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           SET MINIMUM BOOKING DATE
+           ===================================================== */
+
+        const bookingDate =
+            document.getElementById(
+                "bookingDate"
+            );
+
+
+        const today =
+            new Date();
+
+
+        const year =
+            today.getFullYear();
+
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        bookingDate.min =
+            year +
+            "-" +
+            month +
+            "-" +
+            day;
+
+
+        /* =====================================================
+           CAR ENQUIRE BUTTONS
+           ===================================================== */
+
+        const carButtons =
+            document.querySelectorAll(
+                ".car-book"
+            );
+
+
+        carButtons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        showToast(
+                            "Opening WhatsApp..."
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           WHATSAPP LINKS
+           ===================================================== */
+
+        const whatsappLinks =
+            document.querySelectorAll(
+                'a[href*="wa.me"]'
+            );
+
+
+        whatsappLinks.forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        showToast(
+                            "Opening WhatsApp..."
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           CURRENT YEAR
+           ===================================================== */
+
+        const currentYear =
+            new Date().getFullYear();
+
+
+        const footerText =
+            document.querySelector(
+                ".footer-bottom p"
+            );
+
+
+        if (footerText) {
+
+            footerText.innerHTML =
+                "© " +
+                currentYear +
+                " A&D Wheels. All Rights Reserved.";
+
+        }
+
+
+        /* =====================================================
+           PREVENT OLD HASH JUMP
+           ===================================================== */
+
+        window.addEventListener(
+            "load",
+            function () {
+
+                if (window.location.hash) {
+
+                    setTimeout(
+                        function () {
+
+                            const target =
+                                document.querySelector(
+                                    window.location.hash
+                                );
+
+                            if (target) {
+
+                                target.scrollIntoView({
+                                    behavior: "smooth"
+                                });
+
+                            }
+
+                        },
+                        100
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           END OF JAVASCRIPT
+           ===================================================== */
+
+    </script>
+
+
+</body>
+  </html>
